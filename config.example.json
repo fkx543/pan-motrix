@@ -1,0 +1,20 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8787
+  },
+  "motrix": {
+    "rpc": "http://127.0.0.1:16800/jsonrpc",
+    "secret": "",
+    "download_dir": "downloads",
+    "connections": 8,
+    "min_split_size": "1M"
+  },
+  "baidu": {
+    "cookie": "",
+    "download_user_agent": "netdisk;pan.baidu.com"
+  },
+  "quark": {
+    "cookie": ""
+  }
+}

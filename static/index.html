@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PanPush · 网盘解析推送 Motrix</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236ea8fe'/%3E%3Cpath d='M32 14v24m0 0l-10-10m10 10l10-10M18 46h28' stroke='%2308101f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⇩</div>
+        <div>
+          <h1>PanPush <span>网盘解析推送</span></h1>
+          <p class="tagline">百度 / 夸克分享链接 → 解析文件 → 一键推送到 Motrix 多线程下载</p>
+        </div>
+      </div>
+      <button id="refreshStatus" class="btn ghost small" type="button">刷新状态</button>
+    </header>
+
+    <section class="status-grid" aria-label="运行状态">
+      <div class="status-card" id="motrixStatus">
+        <span class="dot"></span>
+        <div>
+          <div class="stat-title">Motrix</div>
+          <div class="stat-sub">检测中…</div>
+        </div>
+      </div>
+      <div class="status-card" id="dirStatus">
+        <span class="dot"></span>
+        <div>
+          <div class="stat-title">下载保存目录</div>
+          <div class="stat-sub">读取配置中…</div>
+        </div>
+      </div>
+      <div class="status-card" id="cookieStatus">
+        <span class="dot"></span>
+        <div>
+          <div class="stat-title">账号 Cookie</div>
+          <div class="stat-sub">检测中…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>1. 粘贴分享链接</h2>
+        <span class="hint">支持整段分享文案，自动识别提取码</span>
+      </div>
+      <textarea id="linkInput" rows="3" spellcheck="false" placeholder="示例：&#10;链接：https://pan.baidu.com/s/1xxxxxxxx 提取码：abcd&#10;或：https://pan.quark.cn/s/xxxxxxxx"></textarea>
+      <div class="input-row">
+        <div class="pwd-field">
+          <label for="pwdInput">提取码（可选）</label>
+          <input id="pwdInput" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="链接里没有时填写">
+        </div>
+        <button id="parseBtn" class="btn primary" type="button">解析链接</button>
+      </div>
+      <div id="parseError" class="alert error hidden" role="alert"></div>
+    </section>
+
+    <section class="card hidden" id="resultCard">
+      <div class="card-head result-head">
+        <h2><span id="providerBadge" class="badge"></span> <span id="shareTitle"></span></h2>
+      </div>
+      <nav class="crumbs" id="crumbs" aria-label="目录路径"></nav>
+      <div class="toolbar">
+        <label class="check-all" for="selectAll">
+          <input type="checkbox" id="selectAll">
+          <span>全选本目录文件</span>
+        </label>
+        <span class="selection-info" id="selectionInfo">已选 0 项 · 0 B</span>
+        <button id="pushBtn" class="btn primary" type="button" disabled>推送到 Motrix</button>
+      </div>
+      <div id="listError" class="alert error hidden" role="alert"></div>
+      <div id="entries" class="entries"></div>
+      <div id="pushResult" class="push-result hidden" role="status"></div>
+    </section>
+
+    <footer>
+      直链在点击“推送到 Motrix”时才实时解析，过期即失效；Cookie 与 RPC 密钥只保存在本机 <code>config.json</code>，服务只监听 127.0.0.1，仅供自用。
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
